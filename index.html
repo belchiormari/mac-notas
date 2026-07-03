@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mac-notas</title>
+  <meta name="description" content="Bloco de notas simples, com pastas, tags, busca e formatação rica, instalável como app no Mac." />
+  <meta name="theme-color" content="#f7d774" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <input id="search-input" type="search" placeholder="Buscar notas" aria-label="Buscar notas" />
+      </div>
+      <ul id="folder-list" class="folder-list" aria-label="Pastas"></ul>
+      <div class="sidebar-footer">
+        <button id="new-folder-btn" type="button">+ Pasta</button>
+      </div>
+    </aside>
+
+    <section class="note-list-pane">
+      <div class="note-list-header">
+        <h1>Notas</h1>
+        <button id="new-note-btn" type="button" title="Nova nota" aria-label="Nova nota">+</button>
+      </div>
+      <ul id="note-list" class="note-list" aria-label="Lista de notas"></ul>
+    </section>
+
+    <section class="editor-pane-wrapper">
+      <div id="editor-empty" class="editor-empty">
+        <p>Selecione ou crie uma nota</p>
+      </div>
+      <div id="editor-pane" class="editor-pane" hidden>
+        <div class="editor-topbar">
+          <input id="note-title" class="note-title" type="text" placeholder="Título" aria-label="Título da nota" />
+          <button id="delete-note-btn" type="button" title="Excluir nota" aria-label="Excluir nota">🗑</button>
+        </div>
+        <input id="note-tags" class="note-tags" type="text" placeholder="tags separadas por vírgula" aria-label="Tags da nota" />
+        <div id="toolbar" class="toolbar" role="toolbar" aria-label="Formatação">
+          <button type="button" data-command="bold" title="Negrito"><strong>B</strong></button>
+          <button type="button" data-command="italic" title="Itálico"><em>I</em></button>
+          <button type="button" data-command="formatBlock" data-value="H2" title="Título">H2</button>
+          <button type="button" data-command="insertUnorderedList" title="Lista com marcadores">•</button>
+          <button type="button" data-command="insertOrderedList" title="Lista numerada">1.</button>
+          <button type="button" data-command="formatBlock" data-value="P" title="Parágrafo normal">P</button>
+        </div>
+        <div id="note-content" class="note-content" contenteditable="true" aria-label="Conteúdo da nota"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
